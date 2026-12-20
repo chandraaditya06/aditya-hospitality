@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya — Hospitality Management</title>
+<meta name="description" content="Aditya: hospitality management. Rooms, bookings, and operations, designed with precision.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="#top" aria-label="Aditya home">Aditya<span>.</span></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="nav">
+    <a href="#about">About</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#services">Services</a>
+    <a href="#dashboard">Operations</a>
+    <a href="#book" class="nav-cta">Book</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero grid">
+    <p class="label col-label">01 — Hospitality</p>
+    <h1 class="hero-title">Stay<br>precisely<br>well.</h1>
+    <div class="hero-side">
+      <p class="lead">Aditya manages hotels, guests and operations with Swiss clarity: less noise, more service.</p>
+      <a href="#book" class="btn">Reserve a room →</a>
+    </div>
+    <div class="hero-block" aria-hidden="true"><span>A</span></div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats grid" aria-label="Key figures">
+    <div class="stat"><b data-count="148">0</b><span>Rooms &amp; suites</span></div>
+    <div class="stat"><b data-count="96" data-suffix="%">0</b><span>Guest satisfaction</span></div>
+    <div class="stat"><b data-count="24" data-suffix="/7">0</b><span>Concierge</span></div>
+    <div class="stat"><b data-count="12">0</b><span>Years of service</span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section grid">
+    <p class="label col-label">02 — About</p>
+    <h2 class="h2">Order creates comfort.</h2>
+    <div class="about-text">
+      <p>We believe great hospitality is invisible: the right room, the right moment, no friction. Our platform connects front desk, housekeeping, dining and billing in one clear system.</p>
+      <p>Every guest journey is planned on a strict grid, from booking to checkout.</p>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section id="rooms" class="section">
+    <div class="section-head grid">
+      <p class="label col-label">03 — Rooms</p>
+      <h2 class="h2">Choose your space.</h2>
+      <div class="filters" role="group" aria-label="Filter rooms">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="standard">Standard</button>
+        <button class="chip" data-filter="deluxe">Deluxe</button>
+        <button class="chip" data-filter="suite">Suite</button>
+      </div>
+    </div>
+    <div class="rooms" id="roomList"></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section grid">
+    <p class="label col-label">04 — Services</p>
+    <h2 class="h2">Everything, in its place.</h2>
+    <ol class="services">
+      <li><span>01</span><h3>Front desk</h3><p>Fast check-in and check-out with digital keys.</p></li>
+      <li><span>02</span><h3>Housekeeping</h3><p>Live room status and task scheduling for staff.</p></li>
+      <li><span>03</span><h3>Dining</h3><p>Restaurant tables, room service and menus.</p></li>
+      <li><span>04</span><h3>Events</h3><p>Conference halls, weddings and group bookings.</p></li>
+      <li><span>05</span><h3>Billing</h3><p>Clear invoices, taxes and split payments.</p></li>
+      <li><span>06</span><h3>Concierge</h3><p>Transfers, tours and local recommendations.</p></li>
+    </ol>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="section dark">
+    <div class="grid">
+      <p class="label col-label">05 — Operations</p>
+      <h2 class="h2">Today at a glance.</h2>
+      <div class="dash">
+        <div class="meter">
+          <div class="meter-top"><span>Occupancy</span><b id="occVal">72%</b></div>
+          <div class="bar"><i id="occBar" style="width:72%"></i></div>
+        </div>
+        <ul class="kpis">
+          <li><span>Arrivals</span><b id="kArr">18</b></li>
+          <li><span>Departures</span><b id="kDep">14</b></li>
+          <li><span>Clean rooms</span><b id="kClean">96</b></li>
+          <li><span>Revenue (₹)</span><b id="kRev">3,84,500</b></li>
+        </ul>
+        <button class="btn btn-light" id="refreshBtn">Refresh data ↻</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book" class="section grid">
+    <p class="label col-label">06 — Booking</p>
+    <h2 class="h2">Reserve your stay.</h2>
+    <form id="bookForm" class="form" novalidate>
+      <label>Full name
+        <input type="text" name="name" required autocomplete="name" placeholder="Your name">
+        <small class="err"></small>
+      </label>
+      <label>Email
+        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        <small class="err"></small>
+      </label>
+      <label>Check-in
+        <input type="date" name="in" required>
+        <small class="err"></small>
+      </label>
+      <label>Check-out
+        <input type="date" name="out" required>
+        <small class="err"></small>
+      </label>
+      <label>Room type
+        <select name="room" required></select>
+      </label>
+      <label>Guests
+        <input type="number" name="guests" min="1" max="6" value="2" required>
+        <small class="err"></small>
+      </label>
+      <div class="total">
+        <span>Estimated total</span>
+        <b id="total">₹0</b>
+        <small id="nights"></small>
+      </div>
+      <button class="btn" type="submit">Confirm booking →</button>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+
+    <div class="my-bookings">
+      <h3>Your bookings</h3>
+      <ul id="bookings"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="grid">
+    <p class="logo big">Aditya<span>.</span></p>
+    <div><p class="label">Contact</p><p>hello@aditya-hospitality.example<br>+91 00000 00000</p></div>
+    <div><p class="label">Address</p><p>1 Grid Street<br>India</p></div>
+    <div><p class="label">©</p><p id="year"></p></div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
