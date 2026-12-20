@@ -93,6 +93,22 @@
   }
 
   /* ---------- Bookings (localStorage) ---------- */
+  /* Paste your Google Apps Script Web App URL here (see README). */
+  const SHEET_URL = '';
+
+  async function sendToSheet(b, guests) {
+    if (!SHEET_URL) return { ok: false, reason: 'not-configured' };
+    try {
+      // text/plain avoids a CORS preflight; Apps Script reads the raw body.
+      await fetch(SHEET_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...b, guests, website: form.website ? form.website.value : '' })
+      });
+      return { ok: true };
+    } catch { return { ok: false, reason: 'network' }; }
+  }
+
   const KEY = 'aditya.bookings';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
   const save = list => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} };
@@ -114,7 +130,7 @@
     renderBookings();
   });
 
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     msg.className = 'form-msg';
     if (!validate()) { msg.textContent = 'Please fix the highlighted fields.'; return; }
@@ -124,10 +140,18 @@
       name: form.name.value.trim(), email: form.email.value.trim(),
       in: form.in.value, out: form.out.value, room: room.name, total
     };
+    const guests = +form.guests.value;
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; msg.textContent = 'Sending…';
+    const res = await sendToSheet(booking, guests);
+    btn.disabled = false;
     save([booking, ...load()]);
     renderBookings();
     msg.className = 'form-msg ok';
-    msg.textContent = `Confirmed! Reference ${booking.ref}. A confirmation will be sent to ${booking.email}.`;
+    msg.textContent = res.ok
+      ? `Confirmed! Reference ${booking.ref}. We will contact you at ${booking.email}.`
+      : `Saved on this device (ref ${booking.ref}), but could not reach the hotel. Please try again or call us.`;
+    if (!res.ok) msg.className = 'form-msg';
     form.reset(); form.guests.value = 2; updateTotal();
   });
   renderBookings();
