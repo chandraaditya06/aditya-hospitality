@@ -15,6 +15,7 @@
   <nav id="nav" class="nav">
     <a href="#about">About</a>
     <a href="#rooms">Rooms</a>
+    <a href="#gallery">Gallery</a>
     <a href="#services">Services</a>
     <a href="#dashboard">Operations</a>
     <a href="#book" class="nav-cta">Book</a>
@@ -31,7 +32,10 @@
       <p class="lead">Aditya manages hotels, guests and operations with Swiss clarity: less noise, more service.</p>
       <a href="#book" class="btn">Reserve a room →</a>
     </div>
-    <div class="hero-block" aria-hidden="true"><span>A</span></div>
+    <div class="hero-mosaic" aria-hidden="true">
+      <img src="images/beach-05.svg" alt=""><img src="images/rooms-01.svg" alt=""><img src="images/pool-02.svg" alt="">
+      <img src="images/spa-04.svg" alt=""><span class="big-a">A</span><img src="images/city-07.svg" alt="">
+    </div>
   </section>
 
   <!-- STATS -->
@@ -67,9 +71,20 @@
     <div class="rooms" id="roomList"></div>
   </section>
 
+  <!-- GALLERY -->
+  <section id="gallery" class="section">
+    <div class="section-head grid">
+      <p class="label col-label">04 — Gallery</p>
+      <h2 class="h2">100 moments.</h2>
+      <div class="filters" id="galFilters" role="group" aria-label="Filter gallery"></div>
+    </div>
+    <div class="gallery" id="gallery-grid"></div>
+    <p class="gal-count" id="galCount"></p>
+  </section>
+
   <!-- SERVICES -->
   <section id="services" class="section grid">
-    <p class="label col-label">04 — Services</p>
+    <p class="label col-label">05 — Services</p>
     <h2 class="h2">Everything, in its place.</h2>
     <ol class="services">
       <li><span>01</span><h3>Front desk</h3><p>Fast check-in and check-out with digital keys.</p></li>
@@ -84,7 +99,7 @@
   <!-- DASHBOARD -->
   <section id="dashboard" class="section dark">
     <div class="grid">
-      <p class="label col-label">05 — Operations</p>
+      <p class="label col-label">06 — Operations</p>
       <h2 class="h2">Today at a glance.</h2>
       <div class="dash">
         <div class="meter">
@@ -104,7 +119,7 @@
 
   <!-- BOOKING -->
   <section id="book" class="section grid">
-    <p class="label col-label">06 — Booking</p>
+    <p class="label col-label">07 — Booking</p>
     <h2 class="h2">Reserve your stay.</h2>
     <form id="bookForm" class="form" novalidate>
       <label>Full name
@@ -157,6 +172,13 @@
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">←</button>
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">→</button>
+  <p id="lbCap"></p>
+</div>
 <script src="script.js"></script>
 </body>
 </html>
