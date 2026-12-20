@@ -94,7 +94,7 @@
 
   /* ---------- Bookings (localStorage) ---------- */
   /* Paste your Google Apps Script Web App URL here (see README). */
-  const SHEET_URL = '';
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyVIFNsRU0WEOj0Fs9H60k1ptfR5YqCWCf_MDKrkf40O_4rViqoOFHhJDYNP_hz8Luf/exec';
 
   async function sendToSheet(b, guests) {
     if (!SHEET_URL) return { ok: false, reason: 'not-configured' };
