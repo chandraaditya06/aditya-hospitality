@@ -30,7 +30,7 @@
     const list = ROOMS.filter(r => filter === 'all' || r.type === filter);
     roomList.innerHTML = list.map((r, i) => `
       <article class="room" style="animation-delay:${i * 60}ms">
-        <div class="room-photo"><img loading="lazy" src="images/rooms-${String(ROOMS.indexOf(r) + 1).padStart(2, '0')}.svg" alt="${r.name}"></div>
+        <div class="room-photo"><img loading="lazy" src="rooms-${String(ROOMS.indexOf(r) + 1).padStart(2, '0')}.svg" alt="${r.name}"></div>
         <span class="room-tag tag-${r.type}">${r.type}</span>
         <h3>${r.name}</h3>
         <p class="meta">${r.type[0].toUpperCase() + r.type.slice(1)} · ${r.size} m² · up to ${r.guests} guests</p>
@@ -61,7 +61,7 @@
   /* ---------- Gallery (100 images) + lightbox ---------- */
   const CATS = { rooms: 'Rooms', pool: 'Pool', dining: 'Dining', spa: 'Spa', beach: 'Beach', mountains: 'Mountains', city: 'City', lobby: 'Lobby', garden: 'Garden', events: 'Events' };
   const IMAGES = Object.keys(CATS).flatMap(k => Array.from({ length: 10 }, (_, i) => ({
-    src: `images/${k}-${String(i + 1).padStart(2, '0')}.svg`, cat: k, cap: `${CATS[k]} ${i + 1}`
+    src: `${k}-${String(i + 1).padStart(2, '0')}.svg`, cat: k, cap: `${CATS[k]} ${i + 1}`
   })));
   // Interleave categories so "All" looks varied
   IMAGES.sort((a, b) => (a.src.slice(-6) > b.src.slice(-6)) - (a.src.slice(-6) < b.src.slice(-6)));
